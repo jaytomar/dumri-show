@@ -89,7 +89,8 @@
             ORDER NOW — ₹799 <span class="strike-inline">₹999</span>
           </button>
           <button class="btn btn-cream btn-lg" id="heroWatchBtn">
-            ▶ WATCH 45s TRAILER
+            <svg class="play-svg" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 2.5v11l10-5.5-10-5.5z" fill="currentColor"/></svg>
+            WATCH TRAILER
           </button>
         </div>
 
@@ -127,14 +128,16 @@
 
               <!-- Visible Play Overlay over Hero Thumbnail -->
               <button class="play-overlay-btn" id="playPreviewBtn" aria-label="Play Dumri Show video">
-                <span class="play-circle">▶</span>
+                <span class="play-circle">
+                  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5z" fill="currentColor"/></svg>
+                </span>
                 <span class="play-label">PLAY VIDEO</span>
               </button>
             </div>
 
             <!-- Clean Progress + Controls -->
             <div class="video-controls">
-              <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">▶ Play</button>
+              <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">▶&#xFE0E; Play</button>
               <div class="progress-track" id="videoProgressTrack">
                 <div class="progress-fill" id="videoProgressFill"></div>
               </div>
@@ -145,10 +148,10 @@
 
         <!-- Fanned Real Cards Strip below video -->
         <div class="hero-card-fan" aria-label="Sample cards from Dumri Show">
-          <img src="assets/cards/Dumri_03_bitcoin.png" alt="Bitcoin ₹50L card" class="fan-card fan-1" />
-          <img src="assets/cards/Dumri_07_it-raid.png" alt="IT Raid card" class="fan-card fan-2" />
-          <img src="assets/cards/Dumri_11_scam-call.png" alt="Scam Call card" class="fan-card fan-3" />
-          <img src="assets/cards/Dumri_04_dumri-reserve.png" alt="Dumri Reserve card" class="fan-card fan-4" />
+          <img src="assets/cards/Dumri_03_bitcoin.png" alt="Bitcoin ₹50L card" class="fan-card fan-1" width="84" height="117" loading="eager" />
+          <img src="assets/cards/Dumri_07_it-raid.png" alt="IT Raid card" class="fan-card fan-2" width="84" height="117" loading="eager" />
+          <img src="assets/cards/Dumri_11_scam-call.png" alt="Scam Call card" class="fan-card fan-3" width="84" height="117" loading="eager" />
+          <img src="assets/cards/Dumri_04_dumri-reserve.png" alt="Dumri Reserve card" class="fan-card fan-4" width="84" height="117" loading="eager" />
         </div>
       </div>
     </div>

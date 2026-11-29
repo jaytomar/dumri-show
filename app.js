@@ -223,6 +223,7 @@ const VIDEO_SCRIPTS = {
 };
 
 /* ---------- 1. HERO VIDEO PLAYER CONTROLLER ---------- */
+const videoStage = document.getElementById("videoStage");
 const heroVideoEl = document.getElementById("heroVideoEl");
 const videoMuteBtn = document.getElementById("videoMuteBtn");
 const stageTimer = document.getElementById("stageTimer");
@@ -254,6 +255,7 @@ function syncVideoProgress() {
 function playHeroVideo() {
   if (!heroVideoEl) return;
   playOverlayBtn.classList.add("hidden");
+  if (videoStage) videoStage.classList.add("is-playing");
   heroVideoEl.play().catch(() => {});
   togglePlayBtn.textContent = "❚❚ Pause";
 }
@@ -261,8 +263,9 @@ function playHeroVideo() {
 function pauseHeroVideo() {
   if (!heroVideoEl) return;
   heroVideoEl.pause();
-  togglePlayBtn.textContent = "▶ Play";
+  togglePlayBtn.textContent = "▶\uFE0E Play";
   playOverlayBtn.classList.remove("hidden");
+  if (videoStage) videoStage.classList.remove("is-playing");
 }
 
 if (heroVideoEl) {
@@ -271,16 +274,19 @@ if (heroVideoEl) {
   heroVideoEl.addEventListener("play", () => {
     togglePlayBtn.textContent = "❚❚ Pause";
     playOverlayBtn.classList.add("hidden");
+    if (videoStage) videoStage.classList.add("is-playing");
   });
   heroVideoEl.addEventListener("pause", () => {
-    togglePlayBtn.textContent = "▶ Play";
+    togglePlayBtn.textContent = "▶\uFE0E Play";
     playOverlayBtn.classList.remove("hidden");
+    if (videoStage) videoStage.classList.remove("is-playing");
   });
   heroVideoEl.addEventListener("ended", () => {
     heroVideoEl.currentTime = 0;
     heroVideoEl.load();
     togglePlayBtn.textContent = "↻ Replay";
     playOverlayBtn.classList.remove("hidden");
+    if (videoStage) videoStage.classList.remove("is-playing");
     syncVideoProgress();
   });
   heroVideoEl.addEventListener("click", () => {
