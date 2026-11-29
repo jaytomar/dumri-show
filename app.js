@@ -222,20 +222,10 @@ const VIDEO_SCRIPTS = {
   }
 };
 
-/* ---------- 1. HERO VIDEO & 45s STORYBOARD CONTROLLER ---------- */
-let currentScriptKey = "video";
-let previewSeconds = 0;
-let previewTimer = null;
-
-const videoStage = document.getElementById("videoStage");
+/* ---------- 1. HERO VIDEO PLAYER CONTROLLER ---------- */
 const heroVideoEl = document.getElementById("heroVideoEl");
 const videoMuteBtn = document.getElementById("videoMuteBtn");
-const stageBadge = document.getElementById("stageBadge");
 const stageTimer = document.getElementById("stageTimer");
-const stageCardImg = document.getElementById("stageCardImg");
-const stageStamp = document.getElementById("stageStamp");
-const stageSpeaker = document.getElementById("stageSpeaker");
-const stageDialogue = document.getElementById("stageDialogue");
 const playOverlayBtn = document.getElementById("playPreviewBtn");
 const togglePlayBtn = document.getElementById("togglePlayBtn");
 const progressFill = document.getElementById("videoProgressFill");
@@ -253,102 +243,49 @@ function updateMuteUi() {
   videoMuteBtn.setAttribute("aria-label", heroVideoEl.muted ? "Unmute video" : "Mute video");
 }
 
-function renderVideoFrame(sec) {
-  if (currentScriptKey === "video") {
-    videoStage.classList.add("is-video-mode");
-    videoStage.dataset.theme = "nineties";
-    stageBadge.textContent = "📺 90s TV AD";
-    const dur = heroVideoEl && isFinite(heroVideoEl.duration) && heroVideoEl.duration > 0 ? heroVideoEl.duration : 45;
-    const cur = heroVideoEl ? heroVideoEl.currentTime : 0;
-    stageTimer.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
-    progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-    return;
-  }
-  videoStage.classList.remove("is-video-mode");
-  const script = VIDEO_SCRIPTS[currentScriptKey];
-  const beat = script.beats.find(b => sec >= b.start && sec < b.end) || script.beats[script.beats.length - 1];
-  videoStage.dataset.theme = currentScriptKey;
-  stageBadge.textContent = script.badge;
-  const mm = String(Math.floor(sec)).padStart(2, "0");
-  stageTimer.textContent = `00:${mm} / 00:45`;
-  stageSpeaker.textContent = beat.speaker;
-  stageDialogue.textContent = beat.dialogue;
-  stageStamp.textContent = beat.stamp;
-  if (!stageCardImg.src.endsWith(beat.img)) {
-    stageCardImg.src = beat.img;
-    stageCardImg.style.transform = "scale(1.06) rotate(-2deg)";
-    setTimeout(() => (stageCardImg.style.transform = "scale(1) rotate(0deg)"), 220);
-  }
-  progressFill.style.width = `${Math.min(100, (sec / 45) * 100)}%`;
+function syncVideoProgress() {
+  if (!heroVideoEl) return;
+  const dur = isFinite(heroVideoEl.duration) && heroVideoEl.duration > 0 ? heroVideoEl.duration : 16;
+  const cur = heroVideoEl.currentTime || 0;
+  if (stageTimer) stageTimer.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+  if (progressFill) progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
 }
 
-function startPreview() {
-  if (currentScriptKey === "video" && heroVideoEl) {
-    playOverlayBtn.classList.add("hidden");
-    heroVideoEl.play().catch(() => {});
-    togglePlayBtn.textContent = "❚❚ Pause";
-    return;
-  }
+function playHeroVideo() {
+  if (!heroVideoEl) return;
   playOverlayBtn.classList.add("hidden");
+  heroVideoEl.play().catch(() => {});
   togglePlayBtn.textContent = "❚❚ Pause";
-  if (previewSeconds >= 45) previewSeconds = 0;
-  clearInterval(previewTimer);
-  previewTimer = setInterval(() => {
-    previewSeconds += 0.5;
-    if (previewSeconds >= 45) {
-      previewSeconds = 45;
-      renderVideoFrame(45);
-      pausePreview(true);
-      return;
-    }
-    renderVideoFrame(previewSeconds);
-  }, 500);
 }
 
-function pausePreview(ended = false) {
-  if (currentScriptKey === "video" && heroVideoEl) {
-    heroVideoEl.pause();
-    togglePlayBtn.textContent = "▶ Play";
-    playOverlayBtn.classList.remove("hidden");
-    return;
-  }
-  clearInterval(previewTimer);
-  previewTimer = null;
-  togglePlayBtn.textContent = ended ? "↻ Replay" : "▶ Play";
-  if (ended) playOverlayBtn.classList.remove("hidden");
+function pauseHeroVideo() {
+  if (!heroVideoEl) return;
+  heroVideoEl.pause();
+  togglePlayBtn.textContent = "▶ Play";
+  playOverlayBtn.classList.remove("hidden");
 }
 
 if (heroVideoEl) {
-  heroVideoEl.addEventListener("loadedmetadata", () => {
-    if (currentScriptKey === "video") renderVideoFrame(heroVideoEl.currentTime);
-  });
-  heroVideoEl.addEventListener("timeupdate", () => {
-    if (currentScriptKey === "video") renderVideoFrame(heroVideoEl.currentTime);
-  });
+  heroVideoEl.addEventListener("loadedmetadata", syncVideoProgress);
+  heroVideoEl.addEventListener("timeupdate", syncVideoProgress);
   heroVideoEl.addEventListener("play", () => {
-    if (currentScriptKey === "video") {
-      togglePlayBtn.textContent = "❚❚ Pause";
-      playOverlayBtn.classList.add("hidden");
-    }
+    togglePlayBtn.textContent = "❚❚ Pause";
+    playOverlayBtn.classList.add("hidden");
   });
   heroVideoEl.addEventListener("pause", () => {
-    if (currentScriptKey === "video") {
-      togglePlayBtn.textContent = "▶ Play";
-      playOverlayBtn.classList.remove("hidden");
-    }
+    togglePlayBtn.textContent = "▶ Play";
+    playOverlayBtn.classList.remove("hidden");
   });
   heroVideoEl.addEventListener("ended", () => {
-    if (currentScriptKey === "video") {
-      heroVideoEl.currentTime = 0;
-      heroVideoEl.load();
-      togglePlayBtn.textContent = "↻ Replay";
-      playOverlayBtn.classList.remove("hidden");
-      renderVideoFrame(0);
-    }
+    heroVideoEl.currentTime = 0;
+    heroVideoEl.load();
+    togglePlayBtn.textContent = "↻ Replay";
+    playOverlayBtn.classList.remove("hidden");
+    syncVideoProgress();
   });
   heroVideoEl.addEventListener("click", () => {
-    if (heroVideoEl.paused) startPreview();
-    else pausePreview();
+    if (heroVideoEl.paused) playHeroVideo();
+    else pauseHeroVideo();
   });
 }
 
@@ -364,69 +301,37 @@ if (videoMuteBtn && heroVideoEl) {
   updateMuteUi();
 }
 
-playOverlayBtn.addEventListener("click", startPreview);
+playOverlayBtn.addEventListener("click", playHeroVideo);
 togglePlayBtn.addEventListener("click", () => {
-  if (currentScriptKey === "video" && heroVideoEl) {
-    heroVideoEl.paused ? startPreview() : pausePreview();
-  } else {
-    previewTimer ? pausePreview() : startPreview();
-  }
+  if (!heroVideoEl) return;
+  heroVideoEl.paused ? playHeroVideo() : pauseHeroVideo();
 });
 
 document.getElementById("heroWatchBtn").addEventListener("click", () => {
   document.getElementById("heroVideoBox").scrollIntoView({ behavior: "smooth", block: "center" });
-  if (currentScriptKey === "video" && heroVideoEl) {
+  if (heroVideoEl) {
     heroVideoEl.muted = false;
     updateMuteUi();
   }
-  startPreview();
-});
-
-document.querySelectorAll(".video-mode-tabs .mode-tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".video-mode-tabs .mode-tab").forEach(b => {
-      b.classList.remove("active");
-      b.setAttribute("aria-selected", "false");
-    });
-    btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
-    clearInterval(previewTimer);
-    previewTimer = null;
-    currentScriptKey = btn.dataset.script;
-    previewSeconds = 0;
-
-    if (currentScriptKey === "video" && heroVideoEl) {
-      renderVideoFrame(0);
-      startPreview();
-    } else {
-      if (heroVideoEl) heroVideoEl.pause();
-      playOverlayBtn.classList.remove("hidden");
-      togglePlayBtn.textContent = "▶ Play";
-      renderVideoFrame(0);
-    }
-  });
+  playHeroVideo();
 });
 
 document.getElementById("videoProgressTrack").addEventListener("click", e => {
+  if (!heroVideoEl || !isFinite(heroVideoEl.duration)) return;
   const rect = e.currentTarget.getBoundingClientRect();
   const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  if (currentScriptKey === "video" && heroVideoEl && isFinite(heroVideoEl.duration)) {
-    heroVideoEl.currentTime = ratio * heroVideoEl.duration;
-    renderVideoFrame(heroVideoEl.currentTime);
-    return;
-  }
-  previewSeconds = Math.round(ratio * 45);
-  renderVideoFrame(previewSeconds);
+  heroVideoEl.currentTime = ratio * heroVideoEl.duration;
+  syncVideoProgress();
 });
 
-renderVideoFrame(0);
+syncVideoProgress();
 
 /* ---------- 2. FULL SCRIPTS MODAL ---------- */
 const scriptsModal = document.getElementById("scriptsModal");
 const scriptModalBody = document.getElementById("scriptModalBody");
 
 function renderScriptModal(key) {
-  const s = VIDEO_SCRIPTS[key];
+  const s = VIDEO_SCRIPTS[key] || VIDEO_SCRIPTS.mockumentary;
   scriptModalBody.innerHTML = s.beats.map(b => `
     <div class="script-beat">
       <div class="script-beat-head">00:${String(b.start).padStart(2, "0")} – 00:${String(b.end).padStart(2, "0")} · ${b.speaker}</div>
@@ -437,15 +342,16 @@ function renderScriptModal(key) {
 }
 
 function openScriptsModal() {
-  renderScriptModal(currentScriptKey);
+  const defaultKey = "mockumentary";
+  renderScriptModal(defaultKey);
   document.querySelectorAll("[data-modal-script]").forEach(b => {
-    b.classList.toggle("active", b.dataset.modalScript === currentScriptKey);
+    b.classList.toggle("active", b.dataset.modalScript === defaultKey);
   });
   scriptsModal.hidden = false;
 }
 
-document.getElementById("openScriptsModalBtn").addEventListener("click", openScriptsModal);
-document.getElementById("footerScriptsBtn").addEventListener("click", openScriptsModal);
+const footerScriptsBtn = document.getElementById("footerScriptsBtn");
+if (footerScriptsBtn) footerScriptsBtn.addEventListener("click", openScriptsModal);
 
 document.querySelectorAll("[data-modal-script]").forEach(btn => {
   btn.addEventListener("click", () => {

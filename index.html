@@ -110,22 +110,8 @@
           <div class="marquee-bulbs" aria-hidden="true"></div>
 
           <div class="video-player-inner">
-            <!-- Script Switcher Bar -->
-            <div class="video-mode-tabs" role="tablist" aria-label="Choose hero video or storyboard">
-              <button class="mode-tab active" data-script="video" role="tab" aria-selected="true">
-                📺 90s Ad Video
-              </button>
-              <button class="mode-tab" data-script="nineties" role="tab" aria-selected="false">
-                🎬 90s Storyboard (45s)
-              </button>
-              <button class="mode-tab" data-script="mockumentary" role="tab" aria-selected="false">
-                🎤 Mockumentary (45s)
-              </button>
-            </div>
-
-            <!-- Interactive Hero Video & Storyboard Stage -->
-            <div class="video-stage is-video-mode" id="videoStage" data-theme="nineties">
-              <!-- Native HTML5 Video Player -->
+            <!-- Clean Hero Video Stage -->
+            <div class="video-stage is-video-mode" id="videoStage">
               <video
                 id="heroVideoEl"
                 class="hero-video-el"
@@ -138,24 +124,6 @@
                 🔊 Sound On
               </button>
 
-              <div class="vhs-scanlines" aria-hidden="true"></div>
-              <div class="stage-top-bar">
-                <span class="rec-dot" id="stageBadge">📺 90s TV AD</span>
-                <span class="stage-timer" id="stageTimer">00:00 / 00:45</span>
-              </div>
-
-              <div class="stage-visual">
-                <img id="stageCardImg" src="assets/cards/Dumri_18_card-back.png" alt="Dumri Show card preview" class="stage-card-img" />
-                <div class="stage-stamp" id="stageStamp">GET RICH. SHOUT SHOW.</div>
-              </div>
-
-              <div class="stage-caption-box">
-                <div class="stage-speaker" id="stageSpeaker">ROHAN (26, STILL IN OFFICE LANYARD)</div>
-                <p class="stage-dialogue" id="stageDialogue">
-                  “We used to play UNO on Fridays. Then we got jobs, EMIs, and trust issues. So we switched to Dumri Show.”
-                </p>
-              </div>
-
               <!-- Visible Play Overlay over Hero Thumbnail -->
               <button class="play-overlay-btn" id="playPreviewBtn" aria-label="Play Dumri Show video">
                 <span class="play-circle">▶</span>
@@ -163,13 +131,13 @@
               </button>
             </div>
 
-            <!-- Progress + Controls -->
+            <!-- Clean Progress + Controls -->
             <div class="video-controls">
               <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">▶ Play</button>
               <div class="progress-track" id="videoProgressTrack">
                 <div class="progress-fill" id="videoProgressFill"></div>
               </div>
-              <button class="ctrl-btn ctrl-script" id="openScriptsModalBtn">📄 Full Script</button>
+              <span class="stage-timer" id="stageTimer">00:00 / 00:16</span>
             </div>
           </div>
         </div>
