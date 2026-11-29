@@ -348,6 +348,7 @@ function openScriptsModal() {
     b.classList.toggle("active", b.dataset.modalScript === defaultKey);
   });
   scriptsModal.hidden = false;
+  syncOverlayState();
 }
 
 const footerScriptsBtn = document.getElementById("footerScriptsBtn");
@@ -455,7 +456,7 @@ function renderVault(filter = "all") {
   const list = filter === "all" ? CARDS : CARDS.filter(c => c.category === filter);
   vaultGrid.innerHTML = list.map(card => `
     <button class="vault-card" data-card-id="${card.id}" aria-label="Inspect ${card.name}">
-      <img src="${card.img}" alt="${card.name} card" loading="lazy" />
+      <img src="${card.img}" alt="${card.name} card" loading="lazy" decoding="async" />
       <div class="vault-card-meta">
         <span class="vault-card-name">${card.name}</span>
         <span class="vault-card-tag">${card.badge}</span>
@@ -475,6 +476,7 @@ function renderVault(filter = "all") {
       document.getElementById("cardModalRule").textContent = card.rule;
       document.getElementById("cardModalJoke").textContent = `“${card.joke}”`;
       cardModal.hidden = false;
+      syncOverlayState();
     });
   });
 }
@@ -532,6 +534,7 @@ function openCart(packKey = selectedPack) {
   orderConfirmed.hidden = true;
   updateCartUI();
   cartDrawer.hidden = false;
+  syncOverlayState();
 }
 
 function bindOrderButtons(root = document) {
@@ -546,10 +549,16 @@ function bindOrderButtons(root = document) {
 bindOrderButtons();
 
 document.getElementById("openCartIcon").addEventListener("click", () => openCart());
-document.getElementById("closeCartBtn").addEventListener("click", () => (cartDrawer.hidden = true));
+document.getElementById("closeCartBtn").addEventListener("click", () => {
+  cartDrawer.hidden = true;
+  syncOverlayState();
+});
 
 cartDrawer.addEventListener("click", e => {
-  if (e.target === cartDrawer) cartDrawer.hidden = true;
+  if (e.target === cartDrawer) {
+    cartDrawer.hidden = true;
+    syncOverlayState();
+  }
 });
 
 document.querySelectorAll(".drawer-pack-btn").forEach(btn => {
@@ -585,25 +594,51 @@ checkoutForm.addEventListener("submit", e => {
 document.getElementById("resetOrderBtn").addEventListener("click", () => {
   cartDrawer.hidden = true;
   checkoutForm.reset();
+  syncOverlayState();
 });
 
-/* ---------- 6. MODALS CLOSE + STICKY BUY BAR ---------- */
+/* ---------- 6. MODALS CLOSE, SCROLL LOCK & STICKY BUY BAR ---------- */
+const stickyBuyBar = document.getElementById("stickyBuyBar");
+
+function anyOverlayOpen() {
+  return !cartDrawer.hidden || !cardModal.hidden || !scriptsModal.hidden;
+}
+
+function updateStickyBar() {
+  const show = window.scrollY > 560 && !anyOverlayOpen();
+  stickyBuyBar.classList.toggle("visible", show);
+  stickyBuyBar.setAttribute("aria-hidden", String(!show));
+}
+
+function syncOverlayState() {
+  document.body.classList.toggle("modal-open", anyOverlayOpen());
+  updateStickyBar();
+}
+
 document.querySelectorAll("[data-close-modal]").forEach(btn => {
   btn.addEventListener("click", () => {
     const id = btn.dataset.closeModal;
     document.getElementById(id).hidden = true;
+    syncOverlayState();
   });
 });
 
 [cardModal, scriptsModal].forEach(modal => {
   modal.addEventListener("click", e => {
-    if (e.target === modal) modal.hidden = true;
+    if (e.target === modal) {
+      modal.hidden = true;
+      syncOverlayState();
+    }
   });
 });
 
-const stickyBuyBar = document.getElementById("stickyBuyBar");
-window.addEventListener("scroll", () => {
-  const show = window.scrollY > 560;
-  stickyBuyBar.classList.toggle("visible", show);
-  stickyBuyBar.setAttribute("aria-hidden", String(!show));
-}, { passive: true });
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && anyOverlayOpen()) {
+    cartDrawer.hidden = true;
+    cardModal.hidden = true;
+    scriptsModal.hidden = true;
+    syncOverlayState();
+  }
+});
+
+window.addEventListener("scroll", updateStickyBar, { passive: true });

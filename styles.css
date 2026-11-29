@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -37,7 +38,21 @@ body {
   color: var(--ink);
   background: var(--cream);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+a, button, summary, input, label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, .btn, .filter-pill, .vault-card {
+  touch-action: manipulation;
 }
 
 img {
@@ -1740,12 +1755,25 @@ button {
 
 .confirm-sub { font-size: 0.82rem; color: #665E5F; margin: 0; }
 
+.swipe-hint {
+  display: none;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: -14px 0 14px;
+  opacity: 0.82;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
   .hero-grid,
   .sim-table,
   .box-split {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .hooks-grid,
@@ -1762,15 +1790,454 @@ button {
 }
 
 @media (max-width: 720px) {
+  .container {
+    width: min(1180px, 93%);
+  }
+
+  /* Compact Announcement + Sticky Nav */
+  .announcement-bar {
+    font-size: 0.68rem;
+    padding: 7px 0;
+  }
+
+  .nav-inner {
+    padding: 9px 0;
+    gap: 8px;
+  }
+
   .nav-links { display: none; }
-  .hero-trust-grid { grid-template-columns: repeat(2, 1fr); }
-  .hooks-grid,
-  .rules-grid,
+
+  .dumri-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    border-width: 2.5px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .brand-wordmark {
+    font-size: 1.28rem;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  #navBuyBtn {
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    min-height: 38px;
+  }
+
+  .cart-icon-btn {
+    padding: 6px 9px;
+    min-height: 38px;
+    font-size: 0.88rem;
+  }
+
+  /* Mobile Hero: tight above-the-fold + clean 16:9 video */
+  .hero {
+    padding: 26px 0 40px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.66rem;
+    padding: 5px 11px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+    margin-bottom: 14px;
+  }
+
+  .title-cream,
+  .title-yellow {
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .hero-sub {
+    padding: 13px 15px;
+    font-size: 0.94rem;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 18px;
+    font-size: 1.08rem;
+  }
+
+  .hero-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .trust-item {
+    font-size: 0.76rem;
+    padding: 7px 8px;
+  }
+
+  .hero-joke {
+    font-size: 0.86rem;
+    padding: 6px 12px;
+  }
+
+  /* Hero Video Marquee Frame on Mobile */
+  .marquee-frame {
+    padding: 14px;
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 rgba(35, 31, 32, 0.45);
+  }
+
+  .marquee-bulbs {
+    inset: 4px;
+    border-radius: 14px;
+    border-width: 4px;
+  }
+
+  .video-stage.is-video-mode {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .play-circle {
+    width: 62px;
+    height: 62px;
+    font-size: 1.6rem;
+    border-width: 3px;
+  }
+
+  .play-label {
+    font-size: 0.88rem;
+    padding: 4px 12px;
+  }
+
+  .video-mute-btn {
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+
+  .video-controls {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .stage-timer {
+    font-size: 0.68rem;
+    padding: 3px 7px;
+  }
+
+  .hero-card-fan {
+    margin-top: 14px;
+  }
+
+  .fan-card {
+    width: 68px;
+    margin: 0 -8px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Sections spacing */
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-head,
+  .section-head.center {
+    margin-bottom: 26px;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
+    margin: 10px 0 8px;
+  }
+
+  .section-sub {
+    font-size: 0.94rem;
+  }
+
+  .hooks-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cream-card {
+    padding: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  /* How to Play: Smooth Horizontal Snap Carousel on Mobile */
+  .swipe-hint {
+    display: block;
+  }
+
+  .rules-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 4px 14px;
+    margin: 0 -4px;
+    scrollbar-width: none;
+  }
+
+  .rules-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rule-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  /* Interactive SHOW! Simulator: Compact 3-col scoreboard */
+  .sim-board {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .sim-status-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sim-stat {
+    padding: 8px 6px;
+  }
+
+  .sim-stat .mono-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+
+  .sim-stat strong {
+    font-size: 1.3rem;
+  }
+
+  .sim-cards-row {
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .sim-mini-card {
+    width: 64px;
+  }
+
+  .sim-center {
+    padding: 16px 14px;
+  }
+
+  .sim-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .sim-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* 17-Card Vault: Horizontal scrollable filter strip + crisp 2-col grid */
+  .filter-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 2px 10px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .cards-vault-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vault-card img {
+    border-radius: 10px;
+    border-width: 2.5px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .vault-card-name {
+    font-size: 0.92rem;
+  }
+
+  .vault-card-tag {
+    font-size: 0.58rem;
+    padding: 2px 5px;
+  }
+
+  /* Pricing & Box section */
+  .price-card {
+    padding: 22px 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .price-card.featured {
+    margin-top: 10px;
+    box-shadow: 6px 6px 0 var(--logo-green);
+  }
+
+  .payment-strip {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 12px 14px;
+  }
+
+  .payment-strip span:nth-child(even) {
+    display: none;
+  }
+
+  .box-split {
+    margin-bottom: 44px;
+  }
+
+  .box-card-stack {
+    height: 245px;
+  }
+
+  .stack-img {
+    width: 138px;
+  }
+
+  .stack-back { transform: rotate(-14deg) translate(-38px, 10px); }
+  .stack-front { transform: rotate(14deg) translate(40px, 14px); }
+
+  /* FAQ & Final CTA */
+  .faq-item {
+    padding: 14px 16px;
+  }
+
+  .faq-item summary {
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+
+  .final-cta {
+    padding: 44px 0;
+  }
+
+  .final-marquee-inner {
+    padding: 26px 16px;
+  }
+
+  /* Modals & Cart Drawer: Safe-area & iOS non-zoom inputs */
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    max-height: 90dvh;
+    border-radius: 20px 20px 14px 14px;
+    box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.45);
+  }
+
   .card-modal-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: center;
   }
-  .sim-status-bar { grid-template-columns: 1fr; }
-  .cards-vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .box-card-stack { height: 280px; }
-  .stack-img { width: 150px; }
+
+  .card-modal-img {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+
+  .card-modal-info {
+    align-items: center;
+  }
+
+  .cart-drawer {
+    width: 100%;
+    height: 100dvh;
+    border-left: none;
+  }
+
+  .drawer-body {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .checkout-form input {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    padding: 12px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sticky Bottom Buy Bar with Safe Area */
+  .sticky-buy-bar {
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .sticky-buy-info span {
+    font-size: 0.7rem;
+  }
+
+  .sticky-buy-bar .btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .footer {
+    padding: 32px 0 calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  #navBuyBtn .price-pill {
+    display: none;
+  }
+  .sticky-buy-info span {
+    display: none;
+  }
 }
