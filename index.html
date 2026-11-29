@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUMRI SHOW — Get Rich. Shout SHOW. | India's Money-Chaos Card Game</title>
+  <meta name="description" content="The Indian finance-themed party card game your friends pull out when UNO gets boring. Stack Gold, Stocks & Bitcoin, hit the rich with IT Raids & Scam Calls, and shout SHOW! 3–7 players · 108 cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@800&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar" role="region" aria-label="Launch offer">
+    <div class="announcement-track">
+      <span>⚡ LAUNCH OFFER: FREE PAN-INDIA SHIPPING</span>
+      <span>•</span>
+      <span>UPI &amp; CASH ON DELIVERY (COD) AVAILABLE</span>
+      <span>•</span>
+      <span>108 POKER-SIZE CARDS · 3–7 PLAYERS</span>
+      <span>•</span>
+      <span>DISPATCHES IN 24 HOURS</span>
+      <span>•</span>
+      <span>⚡ LAUNCH OFFER: FREE PAN-INDIA SHIPPING</span>
+      <span>•</span>
+      <span>UPI &amp; CASH ON DELIVERY (COD) AVAILABLE</span>
+      <span>•</span>
+      <span>108 POKER-SIZE CARDS · 3–7 PLAYERS</span>
+      <span>•</span>
+      <span>DISPATCHES IN 24 HOURS</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Dumri Show Home">
+        <span class="dumri-mark" aria-hidden="true">द</span>
+        <span class="brand-wordmark">
+          <span class="brand-dumri">DUMRI</span>
+          <span class="brand-show">SHOW</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-to-play">How to Play</a>
+        <a href="#try-show">Try a SHOW!</a>
+        <a href="#cards">All 17 Cards</a>
+        <a href="#pricing">Bundles</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-yellow btn-sm" id="navBuyBtn" data-open-cart="solo">
+          <span>ORDER NOW</span>
+          <span class="price-pill">₹799</span>
+        </button>
+        <button class="cart-icon-btn" id="openCartIcon" aria-label="Open cart">
+          🛒 <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero sunburst-hero">
+    <div class="container hero-grid">
+      <!-- Left Copy -->
+      <div class="hero-copy">
+        <div class="mono-pill pill-dark hero-eyebrow">
+          THE MONEY GAME · 3–7 PLAYERS · 15–25 MIN
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-cream">GET RICH.</span>
+          <span class="title-yellow">SHOUT SHOW.</span>
+        </h1>
+
+        <p class="hero-sub">
+          The Indian money-chaos card game your friends pull out <strong>when UNO gets boring.</strong>
+          Stack Gold, Stocks &amp; Bitcoin, wreck the richest player with <strong>IT Raids</strong> &amp; <strong>Scam Calls</strong>, then survive one last shot to win.
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-yellow btn-lg" data-add-pack="solo">
+            ORDER NOW — ₹799 <span class="strike-inline">₹999</span>
+          </button>
+          <button class="btn btn-cream btn-lg" id="heroWatchBtn">
+            ▶ WATCH 45s TRAILER
+          </button>
+        </div>
+
+        <div class="hero-trust-grid">
+          <div class="trust-item"><span>🃏</span> 108 Cards</div>
+          <div class="trust-item"><span>⚡</span> Learn in 60s</div>
+          <div class="trust-item"><span>🇮🇳</span> COD &amp; UPI</div>
+          <div class="trust-item"><span>📦</span> Free Shipping</div>
+        </div>
+
+        <div class="joke-chip hero-joke">
+          “Teen Patti night, without losing your actual salary.”
+        </div>
+      </div>
+
+      <!-- Right: 45s Hero Video Marquee Player -->
+      <div class="hero-media">
+        <div class="marquee-frame video-marquee" id="heroVideoBox">
+          <div class="marquee-bulbs" aria-hidden="true"></div>
+
+          <div class="video-player-inner">
+            <!-- Script Switcher Bar -->
+            <div class="video-mode-tabs" role="tablist" aria-label="Choose hero video or storyboard">
+              <button class="mode-tab active" data-script="video" role="tab" aria-selected="true">
+                📺 90s Ad Clip (8s)
+              </button>
+              <button class="mode-tab" data-script="nineties" role="tab" aria-selected="false">
+                🎬 90s Storyboard (45s)
+              </button>
+              <button class="mode-tab" data-script="mockumentary" role="tab" aria-selected="false">
+                🎤 Mockumentary (45s)
+              </button>
+            </div>
+
+            <!-- Interactive Hero Video & Storyboard Stage -->
+            <div class="video-stage is-video-mode" id="videoStage" data-theme="nineties">
+              <!-- Native HTML5 Video Player (drop Google Flow MP4 at assets/video/dumri-hero-scene1-90s.mp4) -->
+              <video
+                id="heroVideoEl"
+                class="hero-video-el"
+                src="assets/video/dumri-hero-scene1-90s.mp4"
+                poster="assets/video/scene1_technicolor_reveal.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+              <button class="video-mute-btn" id="videoMuteBtn" type="button" aria-label="Unmute video">
+                🔇 Tap for Sound
+              </button>
+
+              <div class="vhs-scanlines" aria-hidden="true"></div>
+              <div class="stage-top-bar">
+                <span class="rec-dot" id="stageBadge">📺 90s TV AD · SCENE 1</span>
+                <span class="stage-timer" id="stageTimer">00:00 / 00:08</span>
+              </div>
+
+              <div class="stage-visual">
+                <img id="stageCardImg" src="assets/cards/Dumri_18_card-back.png" alt="Dumri Show card preview" class="stage-card-img" />
+                <div class="stage-stamp" id="stageStamp">GET RICH. SHOUT SHOW.</div>
+              </div>
+
+              <div class="stage-caption-box">
+                <div class="stage-speaker" id="stageSpeaker">ROHAN (26, STILL IN OFFICE LANYARD)</div>
+                <p class="stage-dialogue" id="stageDialogue">
+                  “We used to play UNO on Fridays. Then we got jobs, EMIs, and trust issues. So we switched to Dumri Show.”
+                </p>
+              </div>
+
+              <!-- Play Overlay -->
+              <button class="play-overlay-btn hidden" id="playPreviewBtn" aria-label="Play preview">
+                <span class="play-circle">▶</span>
+                <span class="play-label">PLAY PREVIEW</span>
+              </button>
+            </div>
+
+            <!-- Progress + Controls -->
+            <div class="video-controls">
+              <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">❚❚ Pause</button>
+              <div class="progress-track" id="videoProgressTrack">
+                <div class="progress-fill" id="videoProgressFill"></div>
+              </div>
+              <button class="ctrl-btn ctrl-script" id="openScriptsModalBtn">📄 Full Script</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fanned Real Cards Strip below video -->
+        <div class="hero-card-fan" aria-label="Sample cards from Dumri Show">
+          <img src="assets/cards/Dumri_03_bitcoin.png" alt="Bitcoin ₹50L card" class="fan-card fan-1" />
+          <img src="assets/cards/Dumri_07_it-raid.png" alt="IT Raid card" class="fan-card fan-2" />
+          <img src="assets/cards/Dumri_11_scam-call.png" alt="Scam Call card" class="fan-card fan-3" />
+          <img src="assets/cards/Dumri_04_dumri-reserve.png" alt="Dumri Reserve card" class="fan-card fan-4" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATABLE HOOKS / WHY DUMRI SHOW -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-head center">
+        <span class="mono-pill pill-green">BUILT FOR INDIAN GAME NIGHTS</span>
+        <h2 class="section-title">EVERYBODY HAS EMIs.<br />NOW MAKE YOUR FRIENDS PAY THEM.</h2>
+      </div>
+
+      <div class="hooks-grid">
+        <article class="cream-card">
+          <div class="hook-icon">🔥</div>
+          <h3>When UNO Gets Boring</h3>
+          <p>UNO was great in school. Now you're 25, your friends trade options at lunch, and you want real betrayal in 20 minutes.</p>
+          <span class="joke-chip">No Draw-4. Try IT Raid.</span>
+        </article>
+
+        <article class="cream-card">
+          <div class="hook-icon">🪔</div>
+          <h3>Diwali &amp; House Parties</h3>
+          <p>All the shouting, bluffing, and table-pounding drama of <em>Teen Patti</em> night — without anyone losing their actual rent money.</p>
+          <span class="joke-chip">Zero real ₹ lost.</span>
+        </article>
+
+        <article class="cream-card">
+          <div class="hook-icon">💼</div>
+          <h3>Flatmates &amp; Office Offsites</h3>
+          <p>Hit your manager with an <strong>EMI Due</strong>, snatch a card with <strong>Scam Call</strong>, and pull a hostile <strong>Takeover</strong> before Monday standup.</p>
+          <span class="joke-chip">HR can't stop Recession.</span>
+        </article>
+
+        <article class="cream-card">
+          <div class="hook-icon">🎒</div>
+          <h3>Pocket-Sized Chaos</h3>
+          <p>Fits in a hoodie pocket or Goa backpack. 3 to 7 players, zero board setup, and one deck keeps a loud room hooked till 3 AM.</p>
+          <span class="joke-chip">108 cards · 63 × 88 mm</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY IN 60 SECONDS (Yellow Sunburst like Official Rule Cards) -->
+  <section class="section sunburst-yellow" id="how-to-play">
+    <div class="container">
+      <div class="section-head center">
+        <span class="mono-pill pill-dark">LEARN BEFORE THE CHAI COOLS DOWN</span>
+        <h2 class="section-title">HOW TO PLAY IN 60 SECONDS</h2>
+        <p class="section-sub">
+          Take turns, stack money, hit the rich, and when you think you're safe, shout <strong>SHOW!</strong> — everyone gets one last shot at you.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <!-- Rule Card 1 -->
+        <article class="rule-card">
+          <div class="rule-card-top">
+            <span class="dumri-mark sm">द</span>
+            <span class="mono-label">HOW TO PLAY · 1/4</span>
+          </div>
+          <h3>GET RICH. SHOUT SHOW.</h3>
+          <p>Build the richest <strong>portfolio</strong>: the money cards face up in front of you. Cards in your hand don't count.</p>
+          <div class="rule-black-box">
+            <div class="box-kicker">SHOW TARGET</div>
+            <div class="target-split">
+              <div><strong>₹200L</strong><span>3–4 players</span></div>
+              <div><strong>₹150L</strong><span>5–7 players</span></div>
+            </div>
+          </div>
+          <p class="rule-foot"><strong>Setup:</strong> Shuffle 104 game cards, deal <strong>5 each</strong>. Youngest starts, then clockwise.</p>
+        </article>
+
+        <!-- Rule Card 2 -->
+        <article class="rule-card">
+          <div class="rule-card-top">
+            <span class="dumri-mark sm">द</span>
+            <span class="mono-label">HOW TO PLAY · 2/4</span>
+          </div>
+          <h3>YOUR TURN</h3>
+          <ol class="rule-steps">
+            <li><strong>Draw 2</strong> (or 5 if your hand is empty).</li>
+            <li><strong>Play up to 2 cards.</strong> Money goes on your table. Actions: do it, then discard.</li>
+            <li><strong>End with 7 cards or fewer</strong> in hand.</li>
+            <li><strong>Richest &amp; at target?</strong> Shout <strong>SHOW!</strong></li>
+          </ol>
+          <div class="rule-black-box">
+            <strong>Paying:</strong> Only from your table. You choose the cards. <strong>No change.</strong> Your hand is never taken.
+          </div>
+        </article>
+
+        <!-- Rule Card 3 -->
+        <article class="rule-card">
+          <div class="rule-card-top">
+            <span class="dumri-mark sm">द</span>
+            <span class="mono-label">HOW TO PLAY · 3/4</span>
+          </div>
+          <h3>READ THE SYMBOL</h3>
+          <ul class="symbol-list">
+            <li><span class="sym-chip sym-money">+ MONEY</span> Goes on your table.</li>
+            <li><span class="sym-chip sym-attack">− ATTACK</span> A player loses money.</li>
+            <li><span class="sym-chip sym-grab">✋ GRAB</span> Take from a player.</li>
+            <li><span class="sym-chip sym-show">⚡ ON A SHOW</span> Also works on a SHOW.</li>
+            <li><span class="sym-chip sym-show">⚡ SHOW ONLY</span> Only on a SHOW call.</li>
+            <li><span class="sym-chip sym-turn">★ YOUR TURN</span> Your turn, for you.</li>
+            <li><span class="sym-chip sym-any">🛡 ANY TIME</span> Defend when hit.</li>
+          </ul>
+          <div class="rule-black-box">
+            <strong>Reserve</strong> stops a card. <strong>Revenge</strong> throws it back. Not Recession.
+          </div>
+        </article>
+
+        <!-- Rule Card 4 -->
+        <article class="rule-card">
+          <div class="rule-card-top">
+            <span class="dumri-mark sm">द</span>
+            <span class="mono-label">HOW TO PLAY · 4/4</span>
+          </div>
+          <h3>SHOW!</h3>
+          <ol class="rule-steps">
+            <li>End of turn, richest (no tie), at target: <strong>shout SHOW!</strong></li>
+            <li>From your left, <strong>each player gets ONE chance</strong> to play ONE <strong>⚡ SHOW card</strong> at you.</li>
+            <li>Defend with <strong>Reserve</strong> or <strong>Revenge</strong>.</li>
+            <li><strong>Still the richest (no tie)? YOU WIN!</strong></li>
+          </ol>
+          <div class="rule-black-box">
+            <strong>WRONG SHOW:</strong> Give your biggest money card to the poorest other player. The game goes on.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SHOW! SIMULATOR -->
+  <section class="section section-dark" id="try-show">
+    <div class="container">
+      <div class="section-head center light">
+        <span class="mono-pill pill-yellow">INTERACTIVE 10-SECOND DEMO</span>
+        <h2 class="section-title">WOULD YOU SURVIVE A SHOW?</h2>
+        <p class="section-sub">
+          You're at <strong>₹200L</strong> in a 4-player game. Your rivals are sitting at ₹170L. Shout <strong>SHOW!</strong> and see if you survive the table piling on.
+        </p>
+      </div>
+
+      <div class="sim-board">
+        <div class="sim-status-bar">
+          <div class="sim-stat">
+            <span class="mono-label">YOUR PORTFOLIO</span>
+            <strong id="simPortfolioVal">₹200L</strong>
+          </div>
+          <div class="sim-stat">
+            <span class="mono-label">NEXT RICHEST RIVAL</span>
+            <strong id="simRivalVal">₹170L</strong>
+          </div>
+          <div class="sim-stat">
+            <span class="mono-label">TARGET (4 PLAYERS)</span>
+            <strong>₹200L</strong>
+          </div>
+        </div>
+
+        <div class="sim-table">
+          <!-- Your portfolio cards -->
+          <div class="sim-column">
+            <div class="mono-label">YOUR TABLE CARDS</div>
+            <div class="sim-cards-row" id="simYourCards">
+              <img src="assets/cards/Dumri_03_bitcoin.png" alt="Bitcoin 50L" class="sim-mini-card" data-val="50" data-type="bitcoin" />
+              <img src="assets/cards/Dumri_03_bitcoin.png" alt="Bitcoin 50L" class="sim-mini-card" data-val="50" data-type="bitcoin" />
+              <img src="assets/cards/Dumri_02_stocks.png" alt="Stocks 30L" class="sim-mini-card" data-val="30" data-type="stocks" />
+              <img src="assets/cards/Dumri_02_stocks.png" alt="Stocks 30L" class="sim-mini-card" data-val="30" data-type="stocks" />
+              <img src="assets/cards/Dumri_01_gold.png" alt="Gold 20L" class="sim-mini-card" data-val="20" data-type="gold" />
+              <img src="assets/cards/Dumri_01_gold.png" alt="Gold 20L" class="sim-mini-card" data-val="20" data-type="gold" />
+            </div>
+          </div>
+
+          <!-- Center Action Stage -->
+          <div class="sim-center" id="simCenter">
+            <div class="sim-message" id="simMessage">
+              You're the richest at ₹200L! Hit the button below to shout <strong>SHOW!</strong>
+            </div>
+            <div class="sim-incoming" id="simIncoming" hidden>
+              <img id="simAttackImg" src="assets/cards/Dumri_07_it-raid.png" alt="Incoming attack card" />
+            </div>
+            <div class="sim-actions" id="simActions">
+              <button class="btn btn-yellow btn-lg" id="simShoutBtn">⚡ SHOUT SHOW!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 17 CARDS VAULT -->
+  <section class="section section-cream" id="cards">
+    <div class="container">
+      <div class="section-head center">
+        <span class="mono-pill pill-dark">104 GAME CARDS · 17 UNIQUE TYPES</span>
+        <h2 class="section-title">MEET THE 17 WAYS TO RUIN A FRIENDSHIP</h2>
+        <p class="section-sub">Click any card to zoom in and read the exact rule &amp; joke line.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter cards by category">
+        <button class="filter-pill active" data-filter="all">All (17)</button>
+        <button class="filter-pill" data-filter="money">+ Money (3)</button>
+        <button class="filter-pill" data-filter="attack">− Attack (5)</button>
+        <button class="filter-pill" data-filter="grab">✋ Grab (4)</button>
+        <button class="filter-pill" data-filter="defence">🛡 Defence / SHOW (3)</button>
+        <button class="filter-pill" data-filter="turn">★ Your Turn (2)</button>
+      </div>
+
+      <div class="cards-vault-grid" id="cardsVaultGrid">
+        <!-- Populated by app.js from the 17 official cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING & DIRECT-SALES BUNDLES -->
+  <section class="section section-banknote" id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <span class="mono-pill pill-green">DIRECT FROM THE CREATORS · LAUNCH PRICING</span>
+        <h2 class="section-title">PICK YOUR PACK. SAVE YOUR WEEKEND.</h2>
+        <p class="section-sub">Free Pan-India delivery · UPI &amp; Cash on Delivery (COD) · Dispatches within 24 hours.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Pack 1 -->
+        <article class="price-card">
+          <div class="mono-label">1 DECK · 3–7 PLAYERS</div>
+          <h3>THE SOLO HOST</h3>
+          <p class="pack-desc">Everything you need to turn any boring Friday or flatmate hangout into total chaos.</p>
+          <div class="price-row">
+            <span class="price-main">₹799</span>
+            <span class="price-mrp">₹999</span>
+            <span class="save-badge">SAVE ₹200</span>
+          </div>
+          <ul class="pack-list">
+            <li>✓ 1× Dumri Show Deck (108 cards)</li>
+            <li>✓ 4 Quick-Start How-to-Play Cards</li>
+            <li>✓ Free Pan-India Shipping</li>
+            <li>✓ UPI &amp; Cash on Delivery (COD)</li>
+          </ul>
+          <button class="btn btn-dark btn-full" data-add-pack="solo">ORDER 1 DECK — ₹799</button>
+        </article>
+
+        <!-- Pack 2 (Featured) -->
+        <article class="price-card featured">
+          <div class="popular-ribbon">MOST POPULAR · HOST + GIFT</div>
+          <div class="mono-label">2 DECKS · BEST FOR OFFICE &amp; GIFTS</div>
+          <h3>THE DUO PACK</h3>
+          <p class="pack-desc">Keep one at your flat, keep one at the office — or gift it at your next housewarming / birthday.</p>
+          <div class="price-row">
+            <span class="price-main">₹1,399</span>
+            <span class="price-mrp">₹1,998</span>
+            <span class="save-badge badge-yellow">SAVE ₹599</span>
+          </div>
+          <ul class="pack-list">
+            <li>✓ 2× Dumri Show Decks (216 cards total)</li>
+            <li>✓ Just ₹699 per deck</li>
+            <li>✓ Free Priority Pan-India Shipping</li>
+            <li>✓ UPI &amp; Cash on Delivery (COD)</li>
+          </ul>
+          <button class="btn btn-yellow btn-full" data-add-pack="duo">ORDER 2 DECKS — ₹1,399</button>
+        </article>
+
+        <!-- Pack 3 -->
+        <article class="price-card">
+          <div class="mono-label">3 DECKS · DIWALI &amp; SQUAD SPLIT</div>
+          <h3>THE SQUAD 3-PACK</h3>
+          <p class="pack-desc">Split with your college crew or stock up for Diwali gifting without paying ₹1,000 a box.</p>
+          <div class="price-row">
+            <span class="price-main">₹1,999</span>
+            <span class="price-mrp">₹2,997</span>
+            <span class="save-badge">SAVE ₹998</span>
+          </div>
+          <ul class="pack-list">
+            <li>✓ 3× Dumri Show Decks (324 cards total)</li>
+            <li>✓ Lowest price: ₹666 per deck</li>
+            <li>✓ Free Express Pan-India Shipping</li>
+            <li>✓ UPI &amp; Cash on Delivery (COD)</li>
+          </ul>
+          <button class="btn btn-dark btn-full" data-add-pack="squad">ORDER 3 DECKS — ₹1,999</button>
+        </article>
+      </div>
+
+      <!-- Indian Payment & Trust Strip -->
+      <div class="payment-strip">
+        <span><strong>Accepted:</strong> UPI (GPay · PhonePe · Paytm)</span>
+        <span>•</span>
+        <span>Cash on Delivery (COD)</span>
+        <span>•</span>
+        <span>Debit / Credit Cards</span>
+        <span>•</span>
+        <span>7-Day Damaged Box Replacement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE BOX + PLAYTESTER REACTIONS -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="box-split">
+        <div class="box-visual">
+          <div class="box-card-stack">
+            <img src="assets/cards/Dumri_18_card-back.png" alt="Dumri Show Card Back" class="stack-img stack-back" />
+            <img src="assets/cards/Dumri_15_takeover.png" alt="Takeover card" class="stack-img stack-mid" />
+            <img src="assets/cards/Dumri_13_emi-due.png" alt="EMI Due card" class="stack-img stack-front" />
+          </div>
+        </div>
+
+        <div class="box-specs">
+          <span class="mono-pill pill-dark">WHAT'S INSIDE THE BOX</span>
+          <h2 class="section-title left">BUILT FOR CHAI, SNACKS &amp; LOUD TABLES</h2>
+          <ul class="spec-list">
+            <li><strong>104 Game Cards</strong> across 17 unique money, attack, grab &amp; defence types.</li>
+            <li><strong>4 How-to-Play Cards</strong> — no giant folded paper manual that rips on night one.</li>
+            <li><strong>63 × 88 mm Poker Size</strong> — familiar feel, easy to shuffle and fan.</li>
+            <li><strong>Spill-Resistant Matte Finish</strong> — survives chai spills, pizza fingers, and aggressive card slaps.</li>
+            <li><strong>Designed in India</strong> — built from scratch for Indian humour and house-party energy.</li>
+          </ul>
+          <button class="btn btn-yellow" data-add-pack="solo">GET YOUR DECK — ₹799</button>
+        </div>
+      </div>
+
+      <!-- Playtester / Early Squad Quotes (replace with verified customer reviews post-launch) -->
+      <div class="reviews-block">
+        <div class="section-head center">
+          <span class="mono-pill pill-green">PLAYTESTED ACROSS HOUSE PARTIES</span>
+          <h2 class="section-title">WHAT THE TABLE SAYS</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="cream-card review-card">
+            <div class="stars">★★★★★</div>
+            <p>“My flatmate shouted SHOW with ₹210L and got hit with IT Raid + Objection back to back. Haven't laughed this hard since college.”</p>
+            <footer><strong>Rohan M.</strong> · Indiranagar, Bengaluru</footer>
+          </blockquote>
+
+          <blockquote class="cream-card review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Played it at our Diwali house party with 6 people. Even my cousin who never plays card games understood it in 2 minutes and stole everyone's Bitcoin.”</p>
+            <footer><strong>Ananya S.</strong> · Bandra, Mumbai</footer>
+          </blockquote>
+
+          <blockquote class="cream-card review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Way funnier than Monopoly Deal because the Indian jokes actually land. 'Sir, your OTP please' got the whole office offsite screaming.”</p>
+            <footer><strong>Karan V.</strong> · Gurugram, NCR</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section section-dark" id="faq">
+    <div class="container faq-container">
+      <div class="section-head center light">
+        <span class="mono-pill pill-yellow">GOT QUESTIONS?</span>
+        <h2 class="section-title">FREQUENTLY ASKED</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How is Dumri Show different from UNO or Monopoly Deal?</summary>
+          <p>Dumri Show isn't trying to replace UNO — it's the game you pull out when UNO gets boring. Like Monopoly Deal, it's fast and cutthroat, but built around Indian money humour (IT Raid, EMI Due, Scam Call, Recession) and the signature <strong>SHOW!</strong> climax where the whole table gets one last shot to stop you from winning.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is it hard to learn for non-gamers?</summary>
+          <p>Not at all. Every card tells you exactly what it does in plain English, and colour-coded symbols (Money, Attack, Grab, ⚡ On a SHOW, Any Time) make your turn obvious. One practice round takes 3 minutes — after that, everyone is hooked.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you offer Cash on Delivery (COD) and UPI?</summary>
+          <p>Yes! You can pay via UPI (GPay, PhonePe, Paytm), Cards, NetBanking, or Cash on Delivery (COD) across India.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How many players can play, and how long is a round?</summary>
+          <p>Dumri Show plays best with <strong>3 to 7 players</strong>. A typical round lasts <strong>15–25 minutes</strong> (3–4 players race to ₹200L; 5–7 players race to ₹150L to keep big-group rounds snappy).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How fast will it reach before my weekend party?</summary>
+          <p>Orders dispatch within 24 hours. Metro cities (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Kolkata) typically deliver in <strong>2–4 days</strong>; rest of India in 4–6 days.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL MARQUEE CTA -->
+  <section class="final-cta sunburst-hero">
+    <div class="container">
+      <div class="marquee-frame final-marquee">
+        <div class="marquee-bulbs" aria-hidden="true"></div>
+        <div class="final-marquee-inner">
+          <span class="dumri-mark lg">द</span>
+          <h2>READY TO RUIN FRIDAY NIGHT?</h2>
+          <p>108 Cards · 3–7 Players · Free Pan-India Shipping · COD &amp; UPI Available</p>
+          <div class="hero-cta-row center-row">
+            <button class="btn btn-yellow btn-lg" data-add-pack="solo">ORDER 1 DECK — ₹799</button>
+            <button class="btn btn-cream btn-lg" data-add-pack="duo">ORDER 2 DECKS — ₹1,399 (SAVE ₹599)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="dumri-mark sm">द</span>
+        <div>
+          <strong>DUMRI SHOW</strong>
+          <p>The Money Game · Designed in India 🇮🇳</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#how-to-play">How to Play</a>
+        <a href="#cards">All 17 Cards</a>
+        <a href="#pricing">Bundles</a>
+        <button class="link-btn" id="footerScriptsBtn">45s Ad Scripts</button>
+      </div>
+      <div class="footer-copy">
+        © 2026 Dumri Show. Friendships damaged during gameplay are not covered by Dumri Reserve.
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM BUY BAR -->
+  <div class="sticky-buy-bar" id="stickyBuyBar" aria-hidden="true">
+    <div class="container sticky-buy-inner">
+      <div class="sticky-buy-info">
+        <span class="dumri-mark xs">द</span>
+        <div>
+          <strong>DUMRI SHOW</strong>
+          <span>108 Cards · Free Shipping · COD &amp; UPI</span>
+        </div>
+      </div>
+      <button class="btn btn-yellow btn-sm" data-add-pack="solo">
+        ORDER NOW — ₹799
+      </button>
+    </div>
+  </div>
+
+  <!-- CARD ZOOM MODAL -->
+  <div class="modal-backdrop" id="cardModal" hidden>
+    <div class="modal-dialog card-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+      <button class="modal-close" data-close-modal="cardModal" aria-label="Close">✕</button>
+      <div class="card-modal-grid">
+        <img id="cardModalImg" src="" alt="" class="card-modal-img" />
+        <div class="card-modal-info">
+          <span class="mono-pill pill-dark" id="cardModalCategory"></span>
+          <h3 id="cardModalTitle"></h3>
+          <p class="card-modal-target" id="cardModalTarget"></p>
+          <div class="card-modal-rule" id="cardModalRule"></div>
+          <div class="joke-chip" id="cardModalJoke"></div>
+          <button class="btn btn-yellow btn-full" data-add-pack="solo" data-close-modal="cardModal">
+            GET THIS IN THE 108-CARD DECK — ₹799
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL 45s VIDEO SCRIPTS MODAL -->
+  <div class="modal-backdrop" id="scriptsModal" hidden>
+    <div class="modal-dialog scripts-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="scriptsModalTitle">
+      <button class="modal-close" data-close-modal="scriptsModal" aria-label="Close">✕</button>
+      <span class="mono-pill pill-yellow">HERO VIDEO PRODUCTION SCRIPTS (45 SECONDS EACH)</span>
+      <h3 id="scriptsModalTitle" class="scripts-modal-title">DUMRI SHOW — 45s HERO VIDEO SCRIPTS</h3>
+
+      <div class="script-modal-tabs">
+        <button class="mode-tab active" data-modal-script="mockumentary">🎬 Script 1: Mockumentary + Interview</button>
+        <button class="mode-tab" data-modal-script="nineties">📺 Script 2: 90s Indian TV Ad Parody</button>
+      </div>
+
+      <div class="script-modal-body" id="scriptModalBody">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DIRECT CHECKOUT CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-header">
+        <h3 id="cartTitle">YOUR DUMRI ORDER</h3>
+        <button class="modal-close static" id="closeCartBtn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartBody">
+        <!-- Pack Selector -->
+        <div class="drawer-section">
+          <div class="mono-label">SELECT YOUR PACK</div>
+          <div class="drawer-packs" id="drawerPacks">
+            <button class="drawer-pack-btn active" data-select-pack="solo">
+              <div><strong>1 Deck · Solo Host</strong><span>Free Shipping</span></div>
+              <strong>₹799</strong>
+            </button>
+            <button class="drawer-pack-btn" data-select-pack="duo">
+              <div><strong>2 Decks · Duo Pack</strong><span>Save ₹599 · Most Popular</span></div>
+              <strong>₹1,399</strong>
+            </button>
+            <button class="drawer-pack-btn" data-select-pack="squad">
+              <div><strong>3 Decks · Squad 3-Pack</strong><span>Save ₹998 · ₹666/deck</span></div>
+              <strong>₹1,999</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="drawer-qty-row">
+          <span>Quantity</span>
+          <div class="qty-stepper">
+            <button type="button" id="qtyMinus">−</button>
+            <span id="qtyValue">1</span>
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="drawer-section">
+          <div class="mono-label">PAYMENT METHOD</div>
+          <div class="pay-options">
+            <label class="pay-radio">
+              <input type="radio" name="payMethod" value="upi" checked />
+              <span><strong>UPI / Cards</strong> <em class="upi-perk">Instant ₹50 Off</em></span>
+            </label>
+            <label class="pay-radio">
+              <input type="radio" name="payMethod" value="cod" />
+              <span><strong>Cash on Delivery (COD)</strong> <em>Pay at doorstep</em></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Express Indian Checkout Form -->
+        <form id="checkoutForm" class="checkout-form">
+          <div class="mono-label">DELIVERY DETAILS</div>
+          <input type="text" name="name" placeholder="Full Name" required />
+          <input type="tel" name="phone" placeholder="10-digit WhatsApp / Mobile Number" pattern="[0-9]{10}" required />
+          <div class="form-row-2">
+            <input type="text" name="pincode" placeholder="Pincode (e.g. 560038)" pattern="[0-9]{6}" required />
+            <input type="text" name="city" placeholder="City" required />
+          </div>
+          <input type="text" name="address" placeholder="Flat / Street / Landmark" required />
+
+          <div class="order-summary">
+            <div class="sum-line"><span>Subtotal</span><span id="sumSubtotal">₹799</span></div>
+            <div class="sum-line"><span>Shipping (Pan-India)</span><span class="free-text">FREE</span></div>
+            <div class="sum-line" id="upiDiscountRow"><span>UPI Instant Discount</span><span class="free-text">−₹50</span></div>
+            <div class="sum-total"><span>Total Payable</span><strong id="sumTotal">₹749</strong></div>
+          </div>
+
+          <button type="submit" class="btn btn-yellow btn-full btn-lg">
+            COMPLETE ORDER →
+          </button>
+          <p class="checkout-note">🔒 100% secure checkout · 7-day replacement guarantee</p>
+        </form>
+
+        <!-- Confirmation State -->
+        <div class="order-confirmed" id="orderConfirmed" hidden>
+          <div class="confirm-badge">🎉 SHOW SUCCESSFUL!</div>
+          <h4>Order Request Received!</h4>
+          <p id="confirmSummary"></p>
+          <p class="confirm-sub">
+            <em>Demo checkout preview:</em> Connect this form to Razorpay, Shopify, or WhatsApp Checkout when you're ready to go live.
+          </p>
+          <button class="btn btn-dark btn-full" id="resetOrderBtn">Back to Page</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
