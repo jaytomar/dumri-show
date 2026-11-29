@@ -257,8 +257,8 @@ function renderVideoFrame(sec) {
   if (currentScriptKey === "video") {
     videoStage.classList.add("is-video-mode");
     videoStage.dataset.theme = "nineties";
-    stageBadge.textContent = "📺 90s TV AD · SCENE 1";
-    const dur = heroVideoEl && isFinite(heroVideoEl.duration) && heroVideoEl.duration > 0 ? heroVideoEl.duration : 8;
+    stageBadge.textContent = "📺 90s TV AD";
+    const dur = heroVideoEl && isFinite(heroVideoEl.duration) && heroVideoEl.duration > 0 ? heroVideoEl.duration : 45;
     const cur = heroVideoEl ? heroVideoEl.currentTime : 0;
     stageTimer.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
     progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
@@ -319,6 +319,9 @@ function pausePreview(ended = false) {
 }
 
 if (heroVideoEl) {
+  heroVideoEl.addEventListener("loadedmetadata", () => {
+    if (currentScriptKey === "video") renderVideoFrame(heroVideoEl.currentTime);
+  });
   heroVideoEl.addEventListener("timeupdate", () => {
     if (currentScriptKey === "video") renderVideoFrame(heroVideoEl.currentTime);
   });
@@ -331,6 +334,16 @@ if (heroVideoEl) {
   heroVideoEl.addEventListener("pause", () => {
     if (currentScriptKey === "video") {
       togglePlayBtn.textContent = "▶ Play";
+      playOverlayBtn.classList.remove("hidden");
+    }
+  });
+  heroVideoEl.addEventListener("ended", () => {
+    if (currentScriptKey === "video") {
+      heroVideoEl.currentTime = 0;
+      heroVideoEl.load();
+      togglePlayBtn.textContent = "↻ Replay";
+      playOverlayBtn.classList.remove("hidden");
+      renderVideoFrame(0);
     }
   });
   heroVideoEl.addEventListener("click", () => {

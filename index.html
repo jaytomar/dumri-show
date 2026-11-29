@@ -113,7 +113,7 @@
             <!-- Script Switcher Bar -->
             <div class="video-mode-tabs" role="tablist" aria-label="Choose hero video or storyboard">
               <button class="mode-tab active" data-script="video" role="tab" aria-selected="true">
-                📺 90s Ad Clip (8s)
+                📺 90s Ad Video
               </button>
               <button class="mode-tab" data-script="nineties" role="tab" aria-selected="false">
                 🎬 90s Storyboard (45s)
@@ -125,26 +125,23 @@
 
             <!-- Interactive Hero Video & Storyboard Stage -->
             <div class="video-stage is-video-mode" id="videoStage" data-theme="nineties">
-              <!-- Native HTML5 Video Player (drop Google Flow MP4 at assets/video/dumri-hero-scene1-90s.mp4) -->
+              <!-- Native HTML5 Video Player -->
               <video
                 id="heroVideoEl"
                 class="hero-video-el"
-                src="assets/video/dumri-hero-scene1-90s.mp4"
+                src="assets/video/dumri_show_ad_draft.mp4"
                 poster="assets/video/scene1_technicolor_reveal.jpg"
-                autoplay
-                muted
-                loop
                 playsinline
-                preload="auto"
+                preload="metadata"
               ></video>
-              <button class="video-mute-btn" id="videoMuteBtn" type="button" aria-label="Unmute video">
-                🔇 Tap for Sound
+              <button class="video-mute-btn" id="videoMuteBtn" type="button" aria-label="Mute video">
+                🔊 Sound On
               </button>
 
               <div class="vhs-scanlines" aria-hidden="true"></div>
               <div class="stage-top-bar">
-                <span class="rec-dot" id="stageBadge">📺 90s TV AD · SCENE 1</span>
-                <span class="stage-timer" id="stageTimer">00:00 / 00:08</span>
+                <span class="rec-dot" id="stageBadge">📺 90s TV AD</span>
+                <span class="stage-timer" id="stageTimer">00:00 / 00:45</span>
               </div>
 
               <div class="stage-visual">
@@ -159,16 +156,16 @@
                 </p>
               </div>
 
-              <!-- Play Overlay -->
-              <button class="play-overlay-btn hidden" id="playPreviewBtn" aria-label="Play preview">
+              <!-- Visible Play Overlay over Hero Thumbnail -->
+              <button class="play-overlay-btn" id="playPreviewBtn" aria-label="Play Dumri Show video">
                 <span class="play-circle">▶</span>
-                <span class="play-label">PLAY PREVIEW</span>
+                <span class="play-label">PLAY VIDEO</span>
               </button>
             </div>
 
             <!-- Progress + Controls -->
             <div class="video-controls">
-              <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">❚❚ Pause</button>
+              <button class="ctrl-btn" id="togglePlayBtn" aria-label="Play or pause">▶ Play</button>
               <div class="progress-track" id="videoProgressTrack">
                 <div class="progress-fill" id="videoProgressFill"></div>
               </div>
